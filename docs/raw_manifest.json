@@ -1,0 +1,86 @@
+[
+  {
+    "city": "rome",
+    "kind": "listings",
+    "url": "https://data.insideairbnb.com/italy/lazio/rome/2026-09-17/data/listings.csv.gz",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\rome\\listings.csv.gz"
+  },
+  {
+    "city": "rome",
+    "kind": "calendar",
+    "url": "https://data.insideairbnb.com/italy/lazio/rome/2026-09-17/data/calendar.csv.gz",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\rome\\calendar.csv.gz"
+  },
+  {
+    "city": "rome",
+    "kind": "reviews",
+    "url": "https://data.insideairbnb.com/italy/lazio/rome/2026-09-17/data/reviews.csv.gz",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\rome\\reviews.csv.gz"
+  },
+  {
+    "city": "rome",
+    "kind": "neighbourhoods",
+    "url": "https://data.insideairbnb.com/italy/lazio/rome/2026-09-17/visualisations/neighbourhoods.geojson",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\rome\\neighbourhoods.geojson"
+  },
+  {
+    "city": "florence",
+    "kind": "listings",
+    "url": "https://data.insideairbnb.com/italy/toscana/florence/2026-09-19/data/listings.csv.gz",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\florence\\listings.csv.gz"
+  },
+  {
+    "city": "florence",
+    "kind": "calendar",
+    "url": "https://data.insideairbnb.com/italy/toscana/florence/2026-09-19/data/calendar.csv.gz",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\florence\\calendar.csv.gz"
+  },
+  {
+    "city": "florence",
+    "kind": "reviews",
+    "url": "https://data.insideairbnb.com/italy/toscana/florence/2026-09-19/data/reviews.csv.gz",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\florence\\reviews.csv.gz"
+  },
+  {
+    "city": "florence",
+    "kind": "neighbourhoods",
+    "url": "https://data.insideairbnb.com/italy/toscana/florence/2026-09-19/visualisations/neighbourhoods.geojson",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\florence\\neighbourhoods.geojson"
+  },
+  {
+    "city": "milan",
+    "kind": "listings",
+    "url": "https://data.insideairbnb.com/italy/lombardy/milan/2026-09-19/data/listings.csv.gz",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\milan\\listings.csv.gz"
+  },
+  {
+    "city": "milan",
+    "kind": "calendar",
+    "url": "https://data.insideairbnb.com/italy/lombardy/milan/2026-09-19/data/calendar.csv.gz",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\milan\\calendar.csv.gz"
+  },
+  {
+    "city": "milan",
+    "kind": "reviews",
+    "url": "https://data.insideairbnb.com/italy/lombardy/milan/2026-09-19/data/reviews.csv.gz",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\milan\\reviews.csv.gz"
+  },
+  {
+    "city": "milan",
+    "kind": "neighbourhoods",
+    "url": "https://data.insideairbnb.com/italy/lombardy/milan/2026-09-19/visualisations/neighbourhoods.geojson",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\airbnb\\milan\\neighbourhoods.geojson"
+  }
+]
