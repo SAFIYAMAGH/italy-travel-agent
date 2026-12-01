@@ -43,3 +43,9 @@ CREATE TABLE IF NOT EXISTS fact_transit_time (
     city_id INTEGER, neighbourhood_id INTEGER, poi_id VARCHAR,
     minutes DOUBLE, method VARCHAR, source_id VARCHAR, is_simulated BOOLEAN
 );
+
+CREATE TABLE IF NOT EXISTS fact_weather (
+    city_id INTEGER, date DATE, tmin DOUBLE, tmax DOUBLE,
+    rain_prob DOUBLE, wind DOUBLE, kind VARCHAR,
+    source_id VARCHAR, is_simulated BOOLEAN
+);
