@@ -1,0 +1,20 @@
+[
+  {
+    "city": "rome",
+    "url": "https://romamobilita.it/sites/default/files/rome_static_gtfs.zip",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\gtfs\\rome\\gtfs.zip"
+  },
+  {
+    "city": "milan",
+    "url": "https://files.mobilitydatabase.org/mdb-2666/mdb-2666-202610300145/mdb-2666-202610300145.zip",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\gtfs\\milan\\gtfs.zip"
+  },
+  {
+    "city": "florence",
+    "url": "https://files.mobilitydatabase.org/tld-6959/tld-6959-202604010041/tld-6959-202604010041.zip",
+    "downloaded": "2026-12-01",
+    "file": "data\\raw\\gtfs\\florence\\gtfs.zip"
+  }
+]

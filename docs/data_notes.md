@@ -15,3 +15,10 @@
 - Prix médian (EUR/nuit) : Florence 197,0 ; Rome 189,4 ; Milan 163,0.
 - Le prix est celui du logement entier, pas par personne.
 - Script relancé deux fois : mêmes résultats, aucun doublon.
+
+## Résultats de vérification GTFS (1er décembre 2026)
+- Rome : 436 lignes, 8 333 arrêts, validité 2026-11-23 -> 2027-01-06 (décembre couvert).
+- Florence : 90 lignes (bus uniquement), 2 422 arrêts, validité jusqu'au 2026-12-31 (décembre couvert). Tramway non inclus.
+- Milan : 170 lignes, 4 919 arrêts, validité 2026-10-26 -> 2026-11-30 (décembre NON couvert). Limite : service réduit les jours fériés de décembre non représenté.
+- Rome et Florence : pas de calendar.txt, seulement calendar_dates.txt.
+- 100 % des arrêts sont à moins de 30 km du centre pour les 3 villes.
