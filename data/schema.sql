@@ -49,3 +49,8 @@ CREATE TABLE IF NOT EXISTS fact_weather (
     rain_prob DOUBLE, wind DOUBLE, kind VARCHAR,
     source_id VARCHAR, is_simulated BOOLEAN
 );
+
+CREATE TABLE IF NOT EXISTS fact_tourist_tax (
+    city_id INTEGER, tax_per_night_eur DOUBLE, url VARCHAR, price_date DATE, note VARCHAR,
+    source_id VARCHAR, is_simulated BOOLEAN
+);

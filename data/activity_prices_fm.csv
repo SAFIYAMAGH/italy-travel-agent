@@ -1,0 +1,31 @@
+city_id,name,price_eur,indoor,url,price_date
+2,Galleria degli Uffizi,25,true,https://www.uffizi.it/en/tickets,2026-12-01
+2,Galleria dell'Accademia,20,true,https://cultura.gov.it/evento/biglietti-cumulativi-e-nuovi-orari-di-apertura-di-tutti-i-musei-della-galleria-dellaccademia-e-musei-del-bargello,2026-12-01
+2,Duomo de Florence (Brunelleschi Pass),,true,,
+2,Palazzo Vecchio,,true,,
+2,Giardino di Boboli,10,false,https://www.uffizi.it/en/tickets,2026-12-01
+2,Palazzo Pitti,16,true,https://www.uffizi.it/en/tickets,2026-12-01
+2,Basilica di Santa Croce,,true,,
+2,Museo del Bargello,12,true,https://cultura.gov.it/evento/biglietti-cumulativi-e-nuovi-orari-di-apertura-di-tutti-i-musei-della-galleria-dellaccademia-e-musei-del-bargello,2026-12-01
+2,Cappelle Medicee,,true,,
+2,Basilica di Santa Maria Novella,,true,,
+2,Museo di San Marco,,true,,
+2,Giardino Bardini,,false,,
+2,Museo Galileo,,true,,
+2,Palazzo Davanzati,,true,,
+2,Piazzale Michelangelo,,false,,
+3,Duomo de Milan et terrasses,,false,,
+3,Cenacolo Vinciano (Last Supper),,true,,
+3,Castello Sforzesco (musees),,true,,
+3,Pinacoteca di Brera,,true,,
+3,Museo del Novecento,,true,,
+3,Gallerie d'Italia,,true,,
+3,Museo Teatro alla Scala,,true,,
+3,Pinacoteca Ambrosiana,,true,,
+3,Palazzo Reale,,true,,
+3,Museo della Scienza e della Tecnologia,,true,,
+3,Fondazione Prada,,true,,
+3,Basilica di Sant'Ambrogio,,true,,
+3,Parco Sempione,,false,,
+3,Navigli et Darsena,,false,,
+3,Galleria Vittorio Emanuele II,,false,,
