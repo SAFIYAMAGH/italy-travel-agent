@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "currency": "EUR",
+  "cities": ["Rome", "Florence", "Milan"],
+  "tools": {
+    "search_flights": {
+      "input": {"origin": "TUN", "city": "Florence", "days": 5, "max_price": 300},
+      "output": {"options": [{"flight_id": "str", "airport": "FLR", "price_eur": 180.0, "source_id": "sim_flight_v1", "is_simulated": true}]},
+      "errors": ["NO_RESULT", "INVALID_CITY"]
+    },
+    "search_hotels": {
+      "input": {"city": "Florence", "nights": 4, "max_price_per_night": 120, "neighbourhood": null},
+      "output": {"options": [{"listing_id": "int", "name": "str", "neighbourhood": "str", "price_per_night": 95.0, "lat": 0.0, "lon": 0.0, "dist_center_km": 1.2, "source_id": "inside_airbnb", "is_simulated": false}]},
+      "errors": ["NO_RESULT", "INVALID_CITY"]
+    },
+    "search_activities": {
+      "input": {"city": "Florence", "preferences": ["culture", "gastronomie"], "n": 10},
+      "output": {"options": [{"name": "str", "justification": "str", "source_id": "str", "price_eur": 12.0, "price_source_id": "str", "lat": 0.0, "lon": 0.0, "indoor": true}]},
+      "errors": ["NO_RESULT"]
+    },
+    "compute_budget": {
+      "input": {"flight": 180.0, "hotel_per_night": 95.0, "nights": 4, "activities_total": 120.0, "tourist_tax_per_night": 4.0, "cap": 800},
+      "output": {"total": 704.0, "breakdown": {"flight": 180.0, "hotel": 380.0, "activities": 120.0, "tax": 16.0}, "within_budget": true, "gap": -96.0},
+      "errors": []
+    },
+    "get_distance": {
+      "input": {"from_neighbourhood": "str", "to_poi_id": "str"},
+      "output": {"minutes": 18, "method": "gtfs|haversine"},
+      "errors": ["NO_ROUTE"]
+    },
+    "get_weather": {
+      "input": {"city": "Florence", "start": "2026-12-20", "end": "2026-12-25"},
+      "output": {"days": [{"date": "str", "tmin": 3.0, "tmax": 11.0, "rain_prob": 40, "wind": 12, "kind": "forecast|normal"}]},
+      "errors": ["API_ERROR"]
+    }
+  },
+  "rules": [
+    "Tout fait porte source_id et is_simulated",
+    "Le RAG ne fournit jamais de prix",
+    "Le LLM ne calcule jamais le budget"
+  ]
+}
