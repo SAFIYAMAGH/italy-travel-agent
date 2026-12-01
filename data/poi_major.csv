@@ -1,0 +1,30 @@
+﻿city_id,poi_id,name,lat,lon
+1,rome_colosseo,Colosseo,41.8902,12.4922
+1,rome_trevi,Fontana di Trevi,41.9009,12.4833
+1,rome_pantheon,Pantheon,41.8986,12.4769
+1,rome_navona,Piazza Navona,41.8992,12.4731
+1,rome_san_pietro,Basilica San Pietro,41.9022,12.4539
+1,rome_spagna,Piazza di Spagna,41.9060,12.4828
+1,rome_foro,Foro Romano,41.8925,12.4853
+1,rome_borghese,Galleria Borghese,41.9142,12.4921
+1,rome_trastevere,Santa Maria in Trastevere,41.8896,12.4698
+1,rome_castel_sant_angelo,Castel Sant'Angelo,41.9031,12.4663
+2,florence_duomo,Duomo,43.7731,11.2560
+2,florence_uffizi,Galleria degli Uffizi,43.7677,11.2553
+2,florence_accademia,Galleria dell'Accademia,43.7769,11.2589
+2,florence_ponte_vecchio,Ponte Vecchio,43.7680,11.2531
+2,florence_palazzo_vecchio,Palazzo Vecchio,43.7693,11.2563
+2,florence_michelangelo,Piazzale Michelangelo,43.7629,11.2650
+2,florence_boboli,Giardino di Boboli,43.7627,11.2498
+2,florence_santa_croce,Basilica Santa Croce,43.7687,11.2625
+2,florence_mercato,Mercato Centrale,43.7766,11.2538
+2,florence_smn,Santa Maria Novella,43.7745,11.2487
+3,milan_duomo,Duomo di Milano,45.4642,9.1916
+3,milan_castello,Castello Sforzesco,45.4705,9.1793
+3,milan_galleria,Galleria Vittorio Emanuele II,45.4655,9.1900
+3,milan_scala,Teatro alla Scala,45.4674,9.1895
+3,milan_cenacolo,Santa Maria delle Grazie,45.4660,9.1710
+3,milan_navigli,Navigli (Darsena),45.4529,9.1766
+3,milan_brera,Pinacoteca di Brera,45.4719,9.1880
+3,milan_sempione,Arco della Pace,45.4725,9.1725
+3,milan_centrale,Stazione Centrale,45.4864,9.2042
