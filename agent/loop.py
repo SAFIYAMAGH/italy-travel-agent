@@ -1,13 +1,15 @@
 ﻿"""Boucle agentique de base (carte SM-04).
 
 Quatre phases : perception, raisonnement, action, evaluation.
-Raisonnement PAR REGLES (pas de LLM) sur des outils SIMULES : le LLM et les
-vrais outils se brancheront plus tard sans changer la structure de la boucle.
+Raisonnement PAR REGLES (pas de LLM) sur des outils SIMULES alignes sur
+docs/contract.json. Regle du contrat : la boucle ne calcule jamais le budget,
+elle lit total / gap / within_budget renvoyes par compute_budget.
 """
 from dataclasses import dataclass, field
 
 from agent import tools_sim as tools
 
+ORIGIN = "TUN"
 MAX_ITERATIONS = 6          # condition d'arret : trop d'iterations
 MAX_TRIES_PER_LEVER = 2     # un levier ne sert que 2 fois
 SHARES = {"flight": 0.25, "hotel": 0.50, "activities": 0.15}   # reste = marge
@@ -20,6 +22,7 @@ REQUIRED = ["city", "days", "budget_eur"]
 class State:
     request: dict
     nights: int = 0
+    tax: float = 0.0
     options: dict = field(default_factory=dict)
     plan: dict = field(default_factory=dict)
     costs: dict = field(default_factory=dict)
@@ -39,14 +42,16 @@ def perceive(state: State) -> bool:
     if req["days"] < 2 or req["budget_eur"] <= 0:
         state.status, state.message = "needs_info", "Durée (au moins 2 jours) ou budget invalide"
         return False
+    req["city"] = str(req["city"]).strip().capitalize()     # "florence" -> "Florence"
     state.nights = req["days"] - 1
+    state.tax = tools.SIM_TOURIST_TAX.get(req["city"], 0.0)
     return True
 
 
 # ------------------------------------------------------------------- levers
 def apply_lever(state: State, lever: str):
     """Renvoie le nouveau plan, ou None si le levier n'est plus applicable."""
-    plan, budget = state.plan, state.request["budget_eur"]
+    plan = state.plan
     new = {"flight": plan["flight"], "hotel": plan["hotel"],
            "activities": list(plan["activities"])}
 
@@ -58,15 +63,14 @@ def apply_lever(state: State, lever: str):
         return new
 
     if lever == "cheaper_hotel":
-        others = (plan["flight"]["price_eur"] + sum(a["price_eur"] for a in plan["activities"])
-                  + state.costs["parts"]["tax"])
-        allowed = (budget - others) / state.nights
+        gap = state.costs["gap"]                       # lu dans compute_budget, pas calculé ici
+        allowed = plan["hotel"]["price_per_night"] - gap / state.nights
         lower = [h for h in state.options["hotels"]
                  if h["price_per_night"] < plan["hotel"]["price_per_night"]]
         if not lower:
             return None
         fits = [h for h in lower if h["price_per_night"] <= allowed]
-        new["hotel"] = (max(fits, key=lambda h: h["rating"]) if fits
+        new["hotel"] = (min(fits, key=lambda h: h["dist_center_km"]) if fits
                         else min(lower, key=lambda h: h["price_per_night"]))
         return new
 
@@ -75,7 +79,7 @@ def apply_lever(state: State, lever: str):
         if not paid:
             return None
         worst = max(paid, key=lambda a: a["price_eur"])
-        new["activities"] = [a for a in plan["activities"] if a["id"] != worst["id"]]
+        new["activities"] = [a for a in plan["activities"] if a["name"] != worst["name"]]
         return new
     return None
 
@@ -83,72 +87,91 @@ def apply_lever(state: State, lever: str):
 # --------------------------------------------------------------- raisonnement
 def reason(state: State, lever: str | None) -> dict:
     """Repartit le budget et decide quoi faire a cette iteration."""
-    budget = state.request["budget_eur"]
-    allocation = {k: round(budget * v, 2) for k, v in SHARES.items()}
+    cap = state.request["budget_eur"]
+    allocation = {k: round(cap * v, 2) for k, v in SHARES.items()}
     if lever is None:
         return {"lever": "initial", "allocation": allocation,
-                "why": "premier plan : meilleur hôtel, vol pratique, toutes les activités"}
+                "why": "premier plan : hôtel le plus central, vol pratique, toutes les activités"}
     return {"lever": lever, "allocation": allocation, "why": f"ajustement : {lever}"}
 
 
 # --------------------------------------------------------------------- action
-def act(state: State, decision: dict) -> bool:
+def _load_options(state: State) -> bool:
     req = state.request
-    if not state.options:                                  # premier appel des outils
-        for name, fn in [("flights", tools.search_flights), ("hotels", tools.search_hotels),
-                         ("activities", tools.search_activities)]:
-            res = fn(req["city"])
-            if not res["ok"]:
-                state.status, state.message = "tool_error", res["error"]
-                return False
-            state.options[name] = res[name]
+    calls = [
+        ("flights", "search_flights", lambda: tools.search_flights(
+            origin=ORIGIN, city=req["city"], days=req["days"], max_price=req["budget_eur"])),
+        ("hotels", "search_hotels", lambda: tools.search_hotels(
+            city=req["city"], nights=state.nights,
+            max_price_per_night=req["budget_eur"] / state.nights, neighbourhood=None)),
+        ("activities", "search_activities", lambda: tools.search_activities(
+            city=req["city"], preferences=req.get("preferences", ["culture"]), n=10)),
+    ]
+    for key, tool_name, call in calls:
+        res = call()
+        if "error" in res:
+            state.status, state.message = "tool_error", f"{tool_name} : {res['error']}"
+            return False
+        state.options[key] = res["options"]
+    return True
+
+
+def _price(state: State, flight, hotel_per_night, activities_total):
+    return tools.compute_budget(flight=flight, hotel_per_night=hotel_per_night,
+                                nights=state.nights, activities_total=activities_total,
+                                tourist_tax_per_night=state.tax,
+                                cap=state.request["budget_eur"])
+
+
+def act(state: State, decision: dict) -> bool:
+    if not state.options and not _load_options(state):
+        return False
 
     if decision["lever"] == "initial":
         state.plan = {"flight": state.options["flights"][0],
-                      "hotel": max(state.options["hotels"], key=lambda h: h["rating"]),
+                      "hotel": min(state.options["hotels"], key=lambda h: h["dist_center_km"]),
                       "activities": list(state.options["activities"])}
     else:
         state.plan = apply_lever(state, decision["lever"])
         state.lever_tries[decision["lever"]] = state.lever_tries.get(decision["lever"], 0) + 1
 
-    res = tools.compute_budget(state.plan["flight"]["price_eur"],
-                               state.plan["hotel"]["price_per_night"], state.nights,
-                               [a["price_eur"] for a in state.plan["activities"]], req["city"])
-    state.costs = res
+    state.costs = _price(state, state.plan["flight"]["price_eur"],
+                         state.plan["hotel"]["price_per_night"],
+                         sum(a["price_eur"] for a in state.plan["activities"]))
     return True
 
 
 # ----------------------------------------------------------------- evaluation
-def minimum_cost(state: State) -> float:
+def minimum_cost(state: State) -> dict:
+    """Coût du plan le moins cher possible, calculé par compute_budget."""
     o = state.options
-    return round(min(f["price_eur"] for f in o["flights"])
-                 + min(h["price_per_night"] for h in o["hotels"]) * state.nights
-                 + state.costs["parts"]["tax"], 2)
+    return _price(state, min(f["price_eur"] for f in o["flights"]),
+                  min(h["price_per_night"] for h in o["hotels"]), 0.0)
 
 
 def evaluate(state: State, decision: dict):
     """Renvoie (termine, levier_suivant_ou_None)."""
-    budget, total = state.request["budget_eur"], state.costs["total"]
+    cap, c = state.request["budget_eur"], state.costs
     prev = state.history[-1]["total"] if state.history else None
 
-    if total <= budget:
-        state.status, state.message = "success", f"Plan conforme : {total} € pour un budget de {budget} €"
+    if c["within_budget"]:
+        state.status, state.message = "success", f"Plan conforme : {c['total']} € pour un budget de {cap} €"
         return True, None
-    if minimum_cost(state) > budget:
+    floor = minimum_cost(state)
+    if not floor["within_budget"]:
         state.status = "impossible"
-        state.message = (f"Impossible : le minimum atteignable est {minimum_cost(state)} € "
-                         f"pour un budget de {budget} €")
+        state.message = f"Impossible : le minimum atteignable est {floor['total']} € pour un budget de {cap} €"
         return True, None
-    if prev is not None and total >= prev:
+    if prev is not None and c["total"] >= prev:
         state.status, state.message = "stagnation", "Le coût ne baisse plus"
         return True, None
 
-    gaps = {k: state.costs["parts"][k] - decision["allocation"][k] for k in SHARES}
+    gaps = {k: c["breakdown"][k] - decision["allocation"][k] for k in SHARES}
     for comp in sorted(gaps, key=gaps.get, reverse=True):          # cause d'abord
         lever = LEVER_FOR[comp]
         if state.lever_tries.get(lever, 0) < MAX_TRIES_PER_LEVER and apply_lever(state, lever):
             return False, lever
-    state.status, state.message = "impossible", f"Plus aucun levier : {total} € pour {budget} €"
+    state.status, state.message = "impossible", f"Plus aucun levier : {c['total']} € pour {cap} €"
     return True, None
 
 
@@ -164,8 +187,7 @@ def run(request: dict) -> State:
             return state
         done, lever = evaluate(state, decision)
         state.history.append({"n": i, "lever": decision["lever"],
-                              "total": state.costs["total"],
-                              "gap": round(state.costs["total"] - request["budget_eur"], 2),
+                              "total": state.costs["total"], "gap": state.costs["gap"],
                               "hotel": state.plan["hotel"]["name"],
                               "flight": state.plan["flight"]["price_eur"],
                               "n_activities": len(state.plan["activities"])})
@@ -186,4 +208,4 @@ def report(state: State) -> None:
 
 
 if __name__ == "__main__":
-    report(run({"city": "florence", "days": 5, "budget_eur": 800}))
+    report(run({"city": "Florence", "days": 5, "budget_eur": 800}))
