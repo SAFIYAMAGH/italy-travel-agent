@@ -1,11 +1,11 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "currency": "EUR",
   "cities": ["Rome", "Florence", "Milan"],
   "tools": {
-    "search_flights": {
-      "input": {"origin": "TUN", "city": "Florence", "days": 5, "max_price": 300},
-      "output": {"options": [{"flight_id": "str", "airport": "FLR", "price_eur": 180.0, "source_id": "sim_flight_v1", "is_simulated": true}]},
+       "search_flights": {
+      "input": {"origin": "TUN", "city": "Florence", "month": 12, "days_before_booking": 14, "max_price": 300},
+      "output": {"options": [{"flight_id": "str", "airport": "FLR", "price_eur": 158.16, "travel_month": 12, "days_before_booking": 14, "source_id": "sim_flight_v1", "is_simulated": true}]},
       "errors": ["NO_RESULT", "INVALID_CITY"]
     },
     "search_hotels": {
