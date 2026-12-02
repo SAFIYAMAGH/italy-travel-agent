@@ -1,4 +1,4 @@
-﻿"""Outils SIMULES de l'agent (carte SM-04), alignes sur docs/contract.json v1.0.
+"""Outils SIMULES de l'agent (carte SM-04), alignes sur docs/contract.json v1.1.
 
 Toutes les valeurs sont des valeurs de TEST, pas de vraies donnees.
 Au sprint 3 (SM-12), ces fonctions seront remplacees par les vrais outils
@@ -52,11 +52,13 @@ def _check_city(city: str, table: dict, invalid_code: str = "INVALID_CITY"):
     return None
 
 
-def search_flights(origin: str, city: str, days: int, max_price: float) -> dict:
+def search_flights(origin: str, city: str, month: int, days_before_booking: int,
+                   max_price: float) -> dict:
     err = _check_city(city, _FLIGHTS)
     if err:
         return err
     options = [{"flight_id": fid, "airport": "FLR", "price_eur": price,
+                "travel_month": month, "days_before_booking": days_before_booking,
                 "source_id": "sim_flight_v1", "is_simulated": True}
                for fid, price in _FLIGHTS[city] if price <= max_price]
     return {"options": options} if options else {"error": "NO_RESULT"}

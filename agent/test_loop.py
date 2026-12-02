@@ -1,4 +1,4 @@
-﻿import inspect
+import inspect
 import json
 from pathlib import Path
 
@@ -100,7 +100,7 @@ def test_signatures_conformes_au_contrat():
 
 
 def test_sorties_conformes_au_contrat():
-    f = tools_sim.search_flights("TUN", "Florence", 5, 300)["options"][0]
+    f = tools_sim.search_flights("TUN", "Florence", 12, 14, 300)["options"][0]
     h = tools_sim.search_hotels("Florence", 4, 200, None)["options"][0]
     a = tools_sim.search_activities("Florence", ["culture"], 10)["options"][0]
     b = tools_sim.compute_budget(180.0, 95.0, 4, 120.0, 4.0, 800)
@@ -112,13 +112,13 @@ def test_sorties_conformes_au_contrat():
 
 
 def test_regle_source_id_et_is_simulated():
-    for opt in (tools_sim.search_flights("TUN", "Florence", 5, 300)["options"]
+    for opt in (tools_sim.search_flights("TUN", "Florence", 12, 14, 300)["options"]
                 + tools_sim.search_hotels("Florence", 4, 200, None)["options"]):
         assert opt["source_id"] and opt["is_simulated"] is True
 
 
 def test_codes_d_erreur_dans_le_contrat():
-    assert tools_sim.search_flights("TUN", "Naples", 5, 300)["error"] in CONTRACT["search_flights"]["errors"]
+    assert tools_sim.search_flights("TUN", "Naples", 12, 14, 300)["error"] in CONTRACT["search_flights"]["errors"]
     assert tools_sim.search_hotels("Rome", 4, 200, None)["error"] in CONTRACT["search_hotels"]["errors"]
     assert tools_sim.search_activities("Naples", [], 10)["error"] in CONTRACT["search_activities"]["errors"]
 

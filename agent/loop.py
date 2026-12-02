@@ -1,4 +1,4 @@
-﻿"""Boucle agentique de base (carte SM-04).
+"""Boucle agentique de base (carte SM-04).
 
 Quatre phases : perception, raisonnement, action, evaluation.
 Raisonnement PAR REGLES (pas de LLM) sur des outils SIMULES alignes sur
@@ -16,6 +16,8 @@ SHARES = {"flight": 0.25, "hotel": 0.50, "activities": 0.15}   # reste = marge
 LEVER_FOR = {"flight": "cheaper_flight", "hotel": "cheaper_hotel",
              "activities": "drop_activity"}
 REQUIRED = ["city", "days", "budget_eur"]
+DEFAULT_MONTH = 12           # provisoire : sera deduit de la date de depart
+DEFAULT_DAYS_BEFORE = 14     # provisoire : delai de reservation par defaut
 
 
 @dataclass
@@ -100,7 +102,9 @@ def _load_options(state: State) -> bool:
     req = state.request
     calls = [
         ("flights", "search_flights", lambda: tools.search_flights(
-            origin=ORIGIN, city=req["city"], days=req["days"], max_price=req["budget_eur"])),
+            origin=ORIGIN, city=req["city"], month=req.get("month", DEFAULT_MONTH),
+            days_before_booking=req.get("days_before_booking", DEFAULT_DAYS_BEFORE),
+            max_price=req["budget_eur"])),
         ("hotels", "search_hotels", lambda: tools.search_hotels(
             city=req["city"], nights=state.nights,
             max_price_per_night=req["budget_eur"] / state.nights, neighbourhood=None)),
