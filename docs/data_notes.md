@@ -29,3 +29,11 @@ Méthode retenue : distance à vol d'oiseau (Haversine) entre le centre du quart
 Pourquoi pas le GTFS : le routage sur flux GTFS demande un algorithme complet, trop long pour le sprint. Les flux sont validés (`scripts/check_gtfs.py`) et gardés pour un affinement possible.
 Limites : coordonnées des sites saisies à la main (à remplacer par la table d'EK-06), aucune prise en compte des horaires ni des correspondances.
 Flux GTFS (vérifié le 1er déc. 2026 par `scripts/check_gtfs_dates.py`) : Rome valide jusqu'au 6 janv. 2027, Florence jusqu'au 31 déc. 2026, Milan expiré le 30 nov. 2026. La méthode Haversine s'applique aux trois villes pour avoir une règle unique.
+
+## Vols simulés (SM-10)
+
+Source : aucune donnée ouverte fiable. Prix simulés, `is_simulated = true`, source `sim_flight_v1`.
+Règle : prix = (BASE + PER_KM x distance Haversine) x coefficient de saison x coefficient de délai de réservation x coefficient d'aéroport x bruit de plus ou moins 5 % (graine fixe 42).
+Valeurs retenues après calibrage : BASE = A_REMPLIR, PER_KM = A_REMPLIR.
+Relevés réels utilisés pour le calibrage (trajet, mois, prix, date de relevé) : A_REMPLIR.
+Limite : un vrai prix dépend de la compagnie, du jour de la semaine et de la disponibilité, ce que cette règle ne modélise pas.
