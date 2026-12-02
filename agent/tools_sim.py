@@ -100,3 +100,8 @@ def compute_budget(flight: float, hotel_per_night: float, nights: int,
     total = round(sum(breakdown.values()), 2)
     return {"total": total, "breakdown": breakdown,
             "within_budget": total <= cap, "gap": round(total - cap, 2)}
+
+
+def tourist_tax(city: str):
+    """Taxe de sejour par nuit et par personne (valeur de test)."""
+    return SIM_TOURIST_TAX.get(city, 0.0)

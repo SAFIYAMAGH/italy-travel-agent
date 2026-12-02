@@ -7,7 +7,9 @@ elle lit total / gap / within_budget renvoyes par compute_budget.
 """
 from dataclasses import dataclass, field
 
-from agent import tools_sim as tools
+from agent import tools_sim
+
+tools = tools_sim   # alias historique : les tests modifient loop.tools
 
 ORIGIN = "TUN"
 MAX_ITERATIONS = 6          # condition d'arret : trop d'iterations
@@ -32,6 +34,7 @@ class State:
     history: list = field(default_factory=list)
     status: str = "running"
     message: str = ""
+    tools: object = None        # module outils (simules par defaut)
 
 
 # ---------------------------------------------------------------- perception
@@ -46,7 +49,12 @@ def perceive(state: State) -> bool:
         return False
     req["city"] = str(req["city"]).strip().capitalize()     # "florence" -> "Florence"
     state.nights = req["days"] - 1
-    state.tax = tools.SIM_TOURIST_TAX.get(req["city"], 0.0)
+    tax = state.tools.tourist_tax(req["city"])
+    if tax is None:
+        state.status = "tool_error"
+        state.message = "Taxe de sejour introuvable pour " + req["city"]
+        return False
+    state.tax = tax
     return True
 
 
@@ -101,14 +109,14 @@ def reason(state: State, lever: str | None) -> dict:
 def _load_options(state: State) -> bool:
     req = state.request
     calls = [
-        ("flights", "search_flights", lambda: tools.search_flights(
+        ("flights", "search_flights", lambda: state.tools.search_flights(
             origin=ORIGIN, city=req["city"], month=req.get("month", DEFAULT_MONTH),
             days_before_booking=req.get("days_before_booking", DEFAULT_DAYS_BEFORE),
             max_price=req["budget_eur"])),
-        ("hotels", "search_hotels", lambda: tools.search_hotels(
+        ("hotels", "search_hotels", lambda: state.tools.search_hotels(
             city=req["city"], nights=state.nights,
             max_price_per_night=req["budget_eur"] / state.nights, neighbourhood=None)),
-        ("activities", "search_activities", lambda: tools.search_activities(
+        ("activities", "search_activities", lambda: state.tools.search_activities(
             city=req["city"], preferences=req.get("preferences", ["culture"]), n=10)),
     ]
     for key, tool_name, call in calls:
@@ -121,7 +129,7 @@ def _load_options(state: State) -> bool:
 
 
 def _price(state: State, flight, hotel_per_night, activities_total):
-    return tools.compute_budget(flight=flight, hotel_per_night=hotel_per_night,
+    return state.tools.compute_budget(flight=flight, hotel_per_night=hotel_per_night,
                                 nights=state.nights, activities_total=activities_total,
                                 tourist_tax_per_night=state.tax,
                                 cap=state.request["budget_eur"])
@@ -180,8 +188,8 @@ def evaluate(state: State, decision: dict):
 
 
 # ---------------------------------------------------------------------- boucle
-def run(request: dict) -> State:
-    state = State(request=request)
+def run(request: dict, tools=None) -> State:
+    state = State(request=request, tools=tools or globals()["tools"])
     if not perceive(state):
         return state
     lever = None

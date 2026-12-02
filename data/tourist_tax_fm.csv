@@ -1,3 +1,4 @@
 ﻿city_id,tax_per_night_eur,url,price_date,note
-2,,,,
-3,,,,
+1,6.00,https://www.hostaway.com/it/vacation-rental-guide/tourist-tax/italy/rome/,2026-12-02,locations courtes par personne et par nuit; max 10 nuits; source secondaire a confirmer sur comune.roma.it
+2,6.00,https://www.hostaway.com/it/vacation-rental-guide/tourist-tax/italy/florence/,2026-12-02,locations courtes par personne et par nuit; max 7 nuits; delibera 535/2024; source secondaire a confirmer sur comune.fi.it
+3,9.50,https://www.hostaway.com/it/vacation-rental-guide/tourist-tax/italy/milan/,2026-12-02,locations courtes par personne et par nuit; valable 2026 seulement (2027 : 4.80 selon Assolombarda); delibera 1418/2025; source secondaire a confirmer sur comune.milano.it

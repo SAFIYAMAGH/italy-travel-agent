@@ -1,8 +1,8 @@
 city_id,name,price_eur,indoor,url,price_date
 2,Galleria degli Uffizi,25,true,https://www.uffizi.it/en/tickets,2026-12-01
 2,Galleria dell'Accademia,20,true,https://cultura.gov.it/evento/biglietti-cumulativi-e-nuovi-orari-di-apertura-di-tutti-i-musei-della-galleria-dellaccademia-e-musei-del-bargello,2026-12-01
-2,Duomo de Florence (Brunelleschi Pass),,true,,
-2,Palazzo Vecchio,,true,,
+2,Duomo de Florence (Brunelleschi Pass),30,true,https://tickets.duomo.firenze.it/it/support/terms,2026-12-02
+2,Palazzo Vecchio,18,true,https://bigliettimusei.comune.fi.it/29_special-tour-of-the-palace/,2026-12-02
 2,Giardino di Boboli,10,false,https://www.uffizi.it/en/tickets,2026-12-01
 2,Palazzo Pitti,16,true,https://www.uffizi.it/en/tickets,2026-12-01
 2,Basilica di Santa Croce,,true,,
@@ -29,3 +29,18 @@ city_id,name,price_eur,indoor,url,price_date
 3,Parco Sempione,,false,,
 3,Navigli et Darsena,,false,,
 3,Galleria Vittorio Emanuele II,,false,,
+1,"Colosseo, Foro Romano e Palatino",18,false,https://colosseo.it/biglietti/colosseo-foro-romano-palatino/,2026-12-02
+1,Musei Vaticani,20,true,https://www.museivaticani.va/content/museivaticani/it/organizza-visita/tariffe-e-biglietti.html,2026-12-02
+1,Basilica di San Pietro,,true,,
+1,Cupola di San Pietro,,false,,
+1,Pantheon,,true,,
+1,Galleria Borghese,,true,,
+1,Castel Sant'Angelo,,true,,
+1,Musei Capitolini,,true,,
+1,Terme di Caracalla,,false,,
+1,Domus Aurea,,true,,
+1,Catacombe di San Callisto,,true,,
+1,Museo Nazionale Romano - Palazzo Massimo,,true,,
+1,Galleria Doria Pamphilj,,true,,
+1,Piazza Navona,,false,,
+1,Basilica di Santa Maria in Trastevere,,true,,
