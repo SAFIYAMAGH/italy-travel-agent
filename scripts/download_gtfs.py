@@ -1,4 +1,4 @@
-﻿import json
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -25,14 +25,22 @@ def download(url: str, dest: Path) -> None:
     print("OK", dest, f"{dest.stat().st_size / 1e6:.1f} Mo")
 
 
+from manifest_utils import read_manifest, make_entry, write_manifest
+
 def main() -> None:
+    manifest_path = Path("docs/gtfs_manifest.json")
+    previous = read_manifest(manifest_path)
     manifest = []
+
     for city, urls in GTFS.items():
+
         dest = RAW / city / "gtfs.zip"
+        reused = dest.exists() and not FORCE
         used = None
-        if dest.exists() and not FORCE:
-            print("déjà là :", dest)
-            used = urls[0]
+
+        if reused:
+            print("Fichier local reutilise :", dest)
+
         else:
             for url in urls:
                 try:
@@ -40,14 +48,20 @@ def main() -> None:
                     used = url
                     break
                 except Exception as e:
-                    print("  échec", city, url[:60], "->", e)
-        if used is None:
-            print("ERREUR", city, ": aucune URL n'a fonctionné")
-            continue
-        manifest.append({"city": city, "url": used,
-                         "downloaded": date.today().isoformat(),
-                         "file": str(dest)})
-    Path("docs/gtfs_manifest.json").write_text(json.dumps(manifest, indent=2))
+                    print("Echec", city, url, e)
+
+            if used is None:
+                raise RuntimeError(
+                    f"GTFS : aucune URL fonctionnelle pour {city}"
+                )
+
+        manifest.append(make_entry(
+            city, None, used, dest, reused,
+            previous.get((city, None))
+        ))
+
+    write_manifest(manifest_path, manifest)
+    print("Manifeste GTFS :", len(manifest), "fichiers")
 
 
 if __name__ == "__main__":

@@ -69,54 +69,100 @@ def clean_city(key: str, meta: tuple, report: dict) -> pd.DataFrame:
     return out
 
 
+
 def main():
-    con = duckdb.connect(DB)
-    con.execute(Path("data/schema.sql").read_text(encoding="utf-8-sig"))
 
-    # rechargement complet : le script est relançable sans doublons
-    for t in ["fact_listing_price", "dim_neighbourhood", "dim_city", "dim_source"]:
-        con.execute(f"DELETE FROM {t}")
-
-    # dimensions
-    con.executemany("INSERT INTO dim_city VALUES (?,?,?,?)",
-                    [(m[0], m[1], m[2], m[3]) for m in CITIES.values()])
-    con.execute("""INSERT INTO dim_source VALUES
-        ('inside_airbnb', 'Inside Airbnb listings (prix affiches)',
-         'https://insideairbnb.com/get-the-data/', 'CC BY 4.0 (Inside Airbnb)',
-         CURRENT_DATE, FALSE),
-        ('sim_flight_v1', 'Vols simules (regles distance/saison/delai)',
-         NULL, 'n/a', CURRENT_DATE, TRUE)""")
-
+    # Nettoyage avant toute modification de DuckDB
     report, frames = {}, []
+
     for key, meta in CITIES.items():
         frames.append(clean_city(key, meta, report))
+
     df = pd.concat(frames, ignore_index=True)
 
-    # dim_neighbourhood
+    # Preparation des quartiers
     nb = df[["city_id", "neighbourhood"]].drop_duplicates().reset_index(drop=True)
     nb["neighbourhood_id"] = nb.index + 1
-    con.execute("INSERT INTO dim_neighbourhood SELECT neighbourhood_id, city_id, neighbourhood FROM nb")
 
     df = df.merge(nb, on=["city_id", "neighbourhood"])
     df["source_id"] = "inside_airbnb"
     df["is_simulated"] = False
-    con.execute("""
-        INSERT INTO fact_listing_price
-        SELECT listing_id, city_id, neighbourhood_id, name, room_type,
-               accommodates, bedrooms, price_per_night, review_score, n_reviews,
-               minimum_nights, lat, lon, dist_center_km, source_id, is_simulated
-        FROM df""")
+
+    con = duckdb.connect(DB)
+
+    try:
+        con.execute("BEGIN TRANSACTION")
+
+        con.execute(
+            Path("data/schema.sql").read_text(encoding="utf-8-sig")
+        )
+
+        # Rechargement des donnees Airbnb uniquement
+        for t in ["fact_listing_price", "dim_neighbourhood"]:
+            con.execute(f"DELETE FROM {t}")
+
+        # Mise a jour des villes
+        con.executemany(
+            "INSERT OR REPLACE INTO dim_city VALUES (?,?,?,?)",
+            [(m[0], m[1], m[2], m[3]) for m in CITIES.values()]
+        )
+
+        # Mise a jour de la source Airbnb uniquement
+        con.execute("""
+            INSERT OR REPLACE INTO dim_source VALUES
+            (
+                'inside_airbnb',
+                'Inside Airbnb listings (prix affiches)',
+                'https://insideairbnb.com/get-the-data/',
+                'CC BY 4.0 (Inside Airbnb)',
+                CURRENT_DATE,
+                FALSE
+            )
+        """)
+
+        # Chargement des quartiers
+        con.execute("""
+            INSERT INTO dim_neighbourhood
+            SELECT neighbourhood_id, city_id, neighbourhood
+            FROM nb
+        """)
+
+        # Chargement des hebergements
+        con.execute("""
+            INSERT INTO fact_listing_price
+            SELECT listing_id, city_id, neighbourhood_id,
+                   name, room_type, accommodates, bedrooms,
+                   price_per_night, review_score, n_reviews,
+                   minimum_nights, lat, lon, dist_center_km,
+                   source_id, is_simulated
+            FROM df
+        """)
+
+        con.execute("COMMIT")
+
+    except Exception:
+        con.execute("ROLLBACK")
+        raise
+
+    finally:
+        con.close()
 
     print("Rapport de nettoyage :")
+
     for k, v in report.items():
         print(" ", k, v)
 
-    print(con.execute("""
-        SELECT c.city_name, COUNT(*) AS n,
-               ROUND(AVG(price_per_night),1) AS prix_moyen,
-               ROUND(MEDIAN(price_per_night),1) AS prix_median
-        FROM fact_listing_price f JOIN dim_city c USING(city_id)
-        GROUP BY 1 ORDER BY 1""").df())
+    with duckdb.connect(DB, read_only=True) as con:
+        print(con.execute("""
+            SELECT c.city_name,
+                   COUNT(*) AS n,
+                   ROUND(AVG(price_per_night), 1) AS prix_moyen,
+                   ROUND(MEDIAN(price_per_night), 1) AS prix_median
+            FROM fact_listing_price f
+            JOIN dim_city c USING(city_id)
+            GROUP BY 1
+            ORDER BY 1
+        """).df())
 
 
 if __name__ == "__main__":

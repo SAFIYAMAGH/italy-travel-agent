@@ -121,14 +121,48 @@ def get_weather(city: str, start: str, end: str) -> dict:
     return {"days": days}
 
 
-def tourist_tax(city: str):
-    """Taxe de sejour par nuit et par personne, lue dans l entrepot. None si absente."""
+
+def tourist_tax(city: str, travel_date: str | None = None):
+    """Taxe applicable par personne et par nuit.
+
+    travel_date : date du voyage au format YYYY-MM-DD.
+    Si aucune date n'est fournie, utilise la date actuelle.
+    Retourne None si aucun tarif applicable n'est disponible.
+    """
+
     city = _city(city)
+
     if city is None:
         return None
+
+    try:
+        target_date = (
+            date.fromisoformat(travel_date)
+            if travel_date is not None
+            else date.today()
+        )
+
+    except (ValueError, TypeError):
+        return None
+
     rows = _query("""
-        SELECT t.tax_per_night_eur FROM fact_tourist_tax t JOIN dim_city c USING (city_id)
-        WHERE c.city_name = ? ORDER BY t.price_date DESC LIMIT 1""", [city])
+        SELECT t.tax_per_night_eur
+        FROM fact_tourist_tax t
+        JOIN dim_city c USING (city_id)
+
+        WHERE c.city_name = ?
+          AND t.valid_from <= ?
+          AND (
+              t.valid_to IS NULL
+              OR t.valid_to >= ?
+          )
+
+        ORDER BY t.valid_from DESC,
+                 t.price_date DESC
+
+        LIMIT 1
+    """, [city, target_date, target_date])
+
     return float(rows[0][0]) if rows else None
 
 

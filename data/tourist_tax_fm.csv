@@ -1,4 +1,5 @@
-﻿city_id,tax_per_night_eur,url,price_date,note
-1,6.00,https://www.hostaway.com/it/vacation-rental-guide/tourist-tax/italy/rome/,2026-12-02,locations courtes par personne et par nuit; max 10 nuits; source secondaire a confirmer sur comune.roma.it
-2,6.00,https://www.hostaway.com/it/vacation-rental-guide/tourist-tax/italy/florence/,2026-12-02,locations courtes par personne et par nuit; max 7 nuits; delibera 535/2024; source secondaire a confirmer sur comune.fi.it
-3,9.50,https://www.hostaway.com/it/vacation-rental-guide/tourist-tax/italy/milan/,2026-12-02,locations courtes par personne et par nuit; valable 2026 seulement (2027 : 4.80 selon Assolombarda); delibera 1418/2025; source secondaire a confirmer sur comune.milano.it
+﻿city_id,tax_per_night_eur,url,price_date,note,valid_from,valid_to
+1,6,https://www.comune.roma.it/web-resources/cms/documents/Nuove_tariffe_contributo_di_soggiorno_dal_01.10.2023_logo.pdf,2026-12-05,Locations courtes par personne et par nuit; maximum 10 nuits consecutives,2026-01-01,
+2,6,https://www.comune.firenze.it/sites/www.comune.fi.it/files/deliberazione_di_giunta_completa-dg_2024_00599_00535-1.pdf,2026-12-05,Locations touristiques par personne et par nuit; maximum 7 nuits consecutives,2026-01-01,
+3,9.5,https://www.comune.milano.it/documents/20118/1016509/Tariffe%2B2026%2Bdecorrenza%2B1%C2%B0aprile%2B2026.pdf/d101078f-26b0-4446-d16b-787845b76bca,2026-12-05,Locations courtes; tarif municipal 2026,2026-04-01,2026-12-31
+3,4.8,https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_at/download_lib.php?key=0900f23080d4234e&nome=475874_DIMUNIC-09mi27f205d.pdf,2026-12-05,Locations courtes; deliberation municipale 1481 du 12 novembre 2026,2027-01-01,

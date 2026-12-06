@@ -1,4 +1,4 @@
-﻿CREATE TABLE IF NOT EXISTS dim_city (
+CREATE TABLE IF NOT EXISTS dim_city (
     city_id INTEGER PRIMARY KEY,
     city_name VARCHAR NOT NULL,
     center_lat DOUBLE, center_lon DOUBLE
@@ -50,7 +50,42 @@ CREATE TABLE IF NOT EXISTS fact_weather (
     source_id VARCHAR, is_simulated BOOLEAN
 );
 
+
 CREATE TABLE IF NOT EXISTS fact_tourist_tax (
-    city_id INTEGER, tax_per_night_eur DOUBLE, url VARCHAR, price_date DATE, note VARCHAR,
-    source_id VARCHAR, is_simulated BOOLEAN
+    city_id INTEGER,
+    tax_per_night_eur DOUBLE,
+    url VARCHAR,
+    price_date DATE,
+    note VARCHAR,
+    source_id VARCHAR,
+    is_simulated BOOLEAN,
+    valid_from DATE,
+    valid_to DATE
+);
+
+
+CREATE TABLE IF NOT EXISTS fact_agent_run (
+    run_id VARCHAR, logged_at TIMESTAMP, city VARCHAR, days INTEGER, budget_eur DOUBLE,
+    tools_mode VARCHAR, status VARCHAR, message VARCHAR, n_iterations INTEGER,
+    initial_cost DOUBLE, final_cost DOUBLE, saving DOUBLE, duration_s DOUBLE,
+    tokens_in INTEGER, tokens_out INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS fact_agent_iteration (
+    run_id VARCHAR, iteration INTEGER, lever VARCHAR, total_cost DOUBLE, gap DOUBLE,
+    hotel VARCHAR, flight_eur DOUBLE, n_activities INTEGER
+);
+CREATE TABLE IF NOT EXISTS dim_poi (
+    poi_id VARCHAR,
+    city_id INTEGER,
+    name VARCHAR,
+    category VARCHAR,
+    subtype VARCHAR,
+    lat DOUBLE,
+    lon DOUBLE,
+    dist_center_km DOUBLE,
+    address VARCHAR,
+    website VARCHAR,
+    source_id VARCHAR,
+    is_simulated BOOLEAN
 );

@@ -6,3 +6,15 @@ data/clean/
 *.duckdb
 chroma_db/
 mlruns/
+
+# Local development and temporary files
+.pytest_cache/
+.vscode/
+.prefect/
+data/backups/
+*.duckdb.wal
+*.part
+
+# One-time development patches
+scripts/patch_docs.py
+scripts/patch_sm13.py

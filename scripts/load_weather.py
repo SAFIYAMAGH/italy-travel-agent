@@ -1,4 +1,4 @@
-﻿"""SM-07 : ingestion meteo Open-Meteo (previsions + normales 2016-2025).
+"""SM-07 : ingestion meteo Open-Meteo (previsions + normales 2016-2025).
 Remplit fact_weather pour les villes de dim_city. Source : open_meteo (CC BY 4.0)."""
 import json
 import time
@@ -63,14 +63,48 @@ def main():
             rows.append((cid, f"2026-{md}", round(r.tmin, 1), round(r.tmax, 1),
                          round(r.rain * 100), round(r.wind, 1), "normal"))
 
-    con.execute("DELETE FROM fact_weather")
-    con.executemany("INSERT INTO fact_weather VALUES (?,?,?,?,?,?,?,?,?)",
-                    [r + (SOURCE, False) for r in rows])
-    con.execute("DELETE FROM dim_source WHERE source_id = ?", [SOURCE])
-    con.execute("""INSERT INTO dim_source (source_id, description, url, license, downloaded_on, is_simulated)
-                   VALUES (?,?,?,?,?,?)""",
-                [SOURCE, "Open-Meteo : previsions et archive (normales 2016-2025)",
-                 "https://open-meteo.com/", "CC BY 4.0 (usage non commercial)", date.today(), False])
+    # Validation des volumes avant chargement
+    if not cities or len(rows) != len(cities) * 381:
+        con.close()
+        raise RuntimeError("Volume meteo incomplet")
+
+    keys = {(r[0], r[1], r[6]) for r in rows}
+
+    if len(keys) != len(rows):
+        con.close()
+        raise RuntimeError("Doublons dans les donnees meteo")
+
+    # Chargement transactionnel
+    con.execute("BEGIN TRANSACTION")
+
+    try:
+        con.execute("DELETE FROM fact_weather")
+
+        con.executemany(
+            "INSERT INTO fact_weather VALUES (?,?,?,?,?,?,?,?,?)",
+            [r + (SOURCE, False) for r in rows]
+        )
+
+        con.execute("""
+            INSERT OR REPLACE INTO dim_source
+            (source_id, description, url, license,
+             downloaded_on, is_simulated)
+            VALUES (?,?,?,?,?,?)
+        """, [
+            SOURCE,
+            "Open-Meteo : previsions et archive (normales 2016-2025)",
+            "https://open-meteo.com/",
+            "CC BY 4.0 (usage non commercial)",
+            date.today(),
+            False
+        ])
+
+        con.execute("COMMIT")
+
+    except Exception:
+        con.execute("ROLLBACK")
+        con.close()
+        raise
 
     print(con.execute("""SELECT c.city_name, w.kind, COUNT(*) n, MIN(w.date), MAX(w.date)
                          FROM fact_weather w JOIN dim_city c USING (city_id)

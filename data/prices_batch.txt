@@ -1,0 +1,14 @@
+﻿# Nom exact | prix EUR | URL source | date de releve
+
+Basilica di San Pietro | 0 | https://www.basilicasanpietro.va/it/help/la-basilica | 2026-12-05
+Cupola di San Pietro | 17 | https://booking.basilicasanpietro.va/it/idea/52251275/-cupola-con-scale-include-basilica- | 2026-12-05
+Pantheon | 7 | https://cultura.gov.it/luogo/pantheon | 2026-12-05
+Galleria Borghese | 18 | https://galleriaborghese.cultura.gov.it/visita/info-biglietti/ | 2026-12-05
+Castel Sant'Angelo | 18 | https://direzionemuseiroma.cultura.gov.it/modifica-importo-del-titolo-di-accesso-a-castel-santangelo-dal-1-luglio-2026/ | 2026-12-05
+Musei Capitolini | 15 | https://www.museicapitolini.org/informazioni_pratiche/biglietti_e_audioguide | 2026-12-05
+Terme di Caracalla | 8 | https://cultura.gov.it/index.php/luogo/terme-di-caracalla | 2026-12-05
+Domus Aurea | 18 | https://colosseo.it/biglietti/domus-aurea/ | 2026-12-05
+Catacombe di San Callisto | 10 | https://www.catacombesancallisto.it/it/biglietti-pop.php | 2026-12-05
+Museo Nazionale Romano - Palazzo Massimo | 15 | https://museonazionaleromano.it/orari-e-biglietti/ | 2026-12-05
+Galleria Doria Pamphilj | 16 | https://ticketroma.doriapamphilj.it/biglietteria/biglietto-galleria/ | 2026-12-05
+Piazza Navona | 0 | https://www.italia.it/en/lazio/rome/piazza-navona | 2026-12-05

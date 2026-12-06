@@ -102,6 +102,10 @@ def compute_budget(flight: float, hotel_per_night: float, nights: int,
             "within_budget": total <= cap, "gap": round(total - cap, 2)}
 
 
-def tourist_tax(city: str):
-    """Taxe de sejour par nuit et par personne (valeur de test)."""
+def tourist_tax(city: str, travel_date: str | None = None):
+    """Taxe de sejour simulee pour les tests.
+
+    travel_date assure la compatibilite avec tools_real.
+    Les tarifs simules restent constants dans le temps.
+    """
     return SIM_TOURIST_TAX.get(city, 0.0)

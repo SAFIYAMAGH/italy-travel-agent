@@ -39,9 +39,18 @@ def check_common(df, label, price_col, max_price):
 
 
 con = duckdb.connect(DB)
+
 con.execute("""CREATE TABLE IF NOT EXISTS fact_tourist_tax (
-    city_id INTEGER, tax_per_night_eur DOUBLE, url VARCHAR, price_date DATE, note VARCHAR,
-    source_id VARCHAR, is_simulated BOOLEAN)""")
+    city_id INTEGER,
+    tax_per_night_eur DOUBLE,
+    url VARCHAR,
+    price_date DATE,
+    note VARCHAR,
+    source_id VARCHAR,
+    is_simulated BOOLEAN,
+    valid_from DATE,
+    valid_to DATE
+)""")
 
 # ---- activites
 act = pd.read_csv("data/activity_prices_fm.csv", encoding="utf-8-sig")
@@ -57,16 +66,129 @@ if len(out):
     con.execute("DELETE FROM fact_activity_price WHERE city_id IN (SELECT DISTINCT city_id FROM out_df)")
     con.execute("INSERT INTO fact_activity_price SELECT * FROM out_df")
 
+
 # ---- taxe de sejour
-tax = pd.read_csv("data/tourist_tax_fm.csv", encoding="utf-8-sig")
-tax, probs_t = check_common(tax, "taxe", "tax_per_night_eur", 20)
-if len(tax):
-    tax["price_date"] = pd.to_datetime(tax["price_date"]).dt.date
-    tax["source_id"], tax["is_simulated"] = SOURCE, False
-    con.register("tax_df", tax[["city_id", "tax_per_night_eur", "url", "price_date",
-                                "note", "source_id", "is_simulated"]])
-    con.execute("DELETE FROM fact_tourist_tax WHERE city_id IN (SELECT DISTINCT city_id FROM tax_df)")
-    con.execute("INSERT INTO fact_tourist_tax SELECT * FROM tax_df")
+
+tax = pd.read_csv(
+    "data/tourist_tax_fm.csv",
+    encoding="utf-8-sig"
+)
+
+tax, probs_t = check_common(
+    tax, "taxe", "tax_per_night_eur", 20
+)
+
+if probs_t or tax.empty:
+    raise ValueError(f"Tarifs invalides : {probs_t}")
+
+required = {"valid_from", "valid_to"}
+
+if not required.issubset(tax.columns):
+    raise ValueError("Colonnes temporelles manquantes")
+
+tax["price_date"] = pd.to_datetime(
+    tax["price_date"]
+).dt.date
+
+tax["valid_from"] = pd.to_datetime(
+    tax["valid_from"], errors="raise"
+).dt.date
+
+tax["valid_to"] = pd.to_datetime(
+    tax["valid_to"], errors="raise"
+).dt.date
+
+tax["source_id"] = SOURCE
+tax["is_simulated"] = False
+
+# Verification des dates de debut
+if tax["valid_from"].isna().any():
+    raise ValueError("Date de debut manquante")
+
+# Verification de la couverture des trois villes
+if set(tax["city_id"]) != {1, 2, 3}:
+    raise ValueError("Couverture des villes invalide")
+
+# Verification des periodes
+for city_id, group in tax.groupby("city_id"):
+    group = group.sort_values("valid_from")
+    previous = None
+
+    for row in group.itertuples(index=False):
+
+        if pd.notna(row.valid_to):
+            if row.valid_to < row.valid_from:
+                raise ValueError(
+                    f"Periode invalide : ville {city_id}"
+                )
+
+        if previous is not None:
+            if (
+                pd.isna(previous.valid_to)
+                or row.valid_from <= previous.valid_to
+            ):
+                raise ValueError(
+                    f"Chevauchement : ville {city_id}"
+                )
+
+        previous = row
+
+# Chargement dans DuckDB
+columns = [
+    "city_id",
+    "tax_per_night_eur",
+    "url",
+    "price_date",
+    "note",
+    "source_id",
+    "is_simulated",
+    "valid_from",
+    "valid_to"
+]
+
+con.register("tax_df", tax[columns])
+
+con.execute("BEGIN TRANSACTION")
+
+try:
+    con.execute("""
+        DELETE FROM fact_tourist_tax
+        WHERE city_id IN (
+            SELECT DISTINCT city_id FROM tax_df
+        )
+    """)
+
+    con.execute("""
+        INSERT INTO fact_tourist_tax (
+            city_id,
+            tax_per_night_eur,
+            url,
+            price_date,
+            note,
+            source_id,
+            is_simulated,
+            valid_from,
+            valid_to
+        )
+        SELECT
+            city_id,
+            tax_per_night_eur,
+            url,
+            price_date,
+            note,
+            source_id,
+            is_simulated,
+            valid_from,
+            valid_to
+        FROM tax_df
+    """)
+
+    con.execute("COMMIT")
+
+except Exception:
+    con.execute("ROLLBACK")
+    raise
+
 
 # ---- source
 con.execute("DELETE FROM dim_source WHERE source_id = ?", [SOURCE])

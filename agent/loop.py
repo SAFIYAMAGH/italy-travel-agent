@@ -6,14 +6,18 @@ docs/contract.json. Regle du contrat : la boucle ne calcule jamais le budget,
 elle lit total / gap / within_budget renvoyes par compute_budget.
 """
 from dataclasses import dataclass, field
+from datetime import date
 
 from agent import tools_sim
+from agent.tax_utils import average_nightly_tax
 
 tools = tools_sim   # alias historique : les tests modifient loop.tools
 
 ORIGIN = "TUN"
 MAX_ITERATIONS = 6          # condition d'arret : trop d'iterations
 MAX_TRIES_PER_LEVER = 2     # un levier ne sert que 2 fois
+MAX_TOOL_ERRORS = 3         # condition d'arret : 3 erreurs d'outil passageres = blocage
+TRANSIENT_ERRORS = {"API_ERROR"}   # erreurs qui meritent un nouvel essai
 SHARES = {"flight": 0.25, "hotel": 0.50, "activities": 0.15}   # reste = marge
 LEVER_FOR = {"flight": "cheaper_flight", "hotel": "cheaper_hotel",
              "activities": "drop_activity"}
@@ -35,25 +39,74 @@ class State:
     status: str = "running"
     message: str = ""
     tools: object = None        # module outils (simules par defaut)
+    tool_errors: int = 0        # erreurs d'outil passageres deja rencontrees
 
 
 # ---------------------------------------------------------------- perception
+
+
 def perceive(state: State) -> bool:
     req = state.request
+
     missing = [k for k in REQUIRED if req.get(k) in (None, "")]
+
     if missing:
-        state.status, state.message = "needs_info", f"Informations manquantes : {', '.join(missing)}"
+        state.status = "needs_info"
+        state.message = f"Informations manquantes : {', '.join(missing)}"
         return False
+
     if req["days"] < 2 or req["budget_eur"] <= 0:
-        state.status, state.message = "needs_info", "Durée (au moins 2 jours) ou budget invalide"
+        state.status = "needs_info"
+        state.message = "Duree ou budget invalide"
         return False
-    req["city"] = str(req["city"]).strip().capitalize()     # "florence" -> "Florence"
+
+    req["city"] = str(req["city"]).strip().capitalize()
+
     state.nights = req["days"] - 1
-    tax = state.tools.tourist_tax(req["city"])
+
+    start_date = req.get("start_date")
+    taxable_travelers = req.get("taxable_travelers", 1)
+
+    if type(taxable_travelers) is not int or taxable_travelers < 1:
+        state.status = "needs_info"
+        state.message = "Nombre de voyageurs taxables invalide"
+        return False
+
+    if start_date is None and "taxable_travelers" in req:
+        state.status = "needs_info"
+        state.message = "Date de depart obligatoire"
+        return False
+
+    if start_date is not None:
+        try:
+            departure = date.fromisoformat(start_date)
+
+            if departure.isoformat() != start_date:
+                raise ValueError("Format de date invalide")
+
+        except (ValueError, TypeError):
+            state.status = "needs_info"
+            state.message = "Date de depart invalide : YYYY-MM-DD"
+            return False
+
+        req["month"] = departure.month
+
+        tax = average_nightly_tax(
+            state.tools.tourist_tax,
+            req["city"],
+            start_date,
+            state.nights,
+            taxable_travelers
+        )
+
+    else:
+        tax = state.tools.tourist_tax(req["city"])
+
     if tax is None:
         state.status = "tool_error"
         state.message = "Taxe de sejour introuvable pour " + req["city"]
         return False
+
     state.tax = tax
     return True
 
@@ -120,8 +173,18 @@ def _load_options(state: State) -> bool:
             city=req["city"], preferences=req.get("preferences", ["culture"]), n=10)),
     ]
     for key, tool_name, call in calls:
-        res = call()
-        if "error" in res:
+        while True:
+            res = call()
+            if "error" not in res:
+                break
+            if res["error"] in TRANSIENT_ERRORS:           # erreur passagere : on retente
+                state.tool_errors += 1
+                if state.tool_errors >= MAX_TOOL_ERRORS:
+                    state.status = "blocked"
+                    state.message = (f"Bloqué après {state.tool_errors} erreurs d'outil "
+                                     f"(dernière : {tool_name} : {res['error']})")
+                    return False
+                continue
             state.status, state.message = "tool_error", f"{tool_name} : {res['error']}"
             return False
         state.options[key] = res["options"]
@@ -183,7 +246,9 @@ def evaluate(state: State, decision: dict):
         lever = LEVER_FOR[comp]
         if state.lever_tries.get(lever, 0) < MAX_TRIES_PER_LEVER and apply_lever(state, lever):
             return False, lever
-    state.status, state.message = "impossible", f"Plus aucun levier : {c['total']} € pour {cap} €"
+    state.status = "levers_exhausted"       # un plan moins cher existe, mais aucun levier n'y mene
+    state.message = (f"Plus aucun levier applicable : {c['total']} € pour {cap} € "
+                     f"(le plan minimal coûte {floor['total']} €)")
     return True, None
 
 

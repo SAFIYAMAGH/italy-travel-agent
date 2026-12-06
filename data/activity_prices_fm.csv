@@ -5,42 +5,88 @@ city_id,name,price_eur,indoor,url,price_date
 2,Palazzo Vecchio,18,true,https://bigliettimusei.comune.fi.it/29_special-tour-of-the-palace/,2026-12-02
 2,Giardino di Boboli,10,false,https://www.uffizi.it/en/tickets,2026-12-01
 2,Palazzo Pitti,16,true,https://www.uffizi.it/en/tickets,2026-12-01
-2,Basilica di Santa Croce,,true,,
+2,Basilica di Santa Croce,10,true,https://www.santacroceopera.it/en/organise-your-visit/,2026-12-05
 2,Museo del Bargello,12,true,https://cultura.gov.it/evento/biglietti-cumulativi-e-nuovi-orari-di-apertura-di-tutti-i-musei-della-galleria-dellaccademia-e-musei-del-bargello,2026-12-01
-2,Cappelle Medicee,,true,,
-2,Basilica di Santa Maria Novella,,true,,
-2,Museo di San Marco,,true,,
-2,Giardino Bardini,,false,,
-2,Museo Galileo,,true,,
-2,Palazzo Davanzati,,true,,
-2,Piazzale Michelangelo,,false,,
-3,Duomo de Milan et terrasses,,false,,
-3,Cenacolo Vinciano (Last Supper),,true,,
-3,Castello Sforzesco (musees),,true,,
-3,Pinacoteca di Brera,,true,,
-3,Museo del Novecento,,true,,
-3,Gallerie d'Italia,,true,,
-3,Museo Teatro alla Scala,,true,,
-3,Pinacoteca Ambrosiana,,true,,
-3,Palazzo Reale,,true,,
-3,Museo della Scienza e della Tecnologia,,true,,
-3,Fondazione Prada,,true,,
-3,Basilica di Sant'Ambrogio,,true,,
-3,Parco Sempione,,false,,
-3,Navigli et Darsena,,false,,
-3,Galleria Vittorio Emanuele II,,false,,
+2,Cappelle Medicee,11,true,https://cultura.gov.it/evento/biglietti-cumulativi-e-nuovi-orari-di-apertura-di-tutti-i-musei-della-galleria-dellaccademia-e-musei-del-bargello,2026-12-05
+2,Basilica di Santa Maria Novella,10,true,https://www.smn.it/en/tickets/,2026-12-05
+2,Museo di San Marco,11,true,https://www.firenzecard.it/en/museum/museo-di-san-marco,2026-12-05
+2,Giardino Bardini,10,false,https://www.villabardini.it/organizza-visita/,2026-12-05
+2,Museo Galileo,14,true,https://www.museogalileo.it/en/visit/hours-prices.html,2026-12-05
+2,Palazzo Davanzati,8,true,https://cultura.gov.it/evento/biglietti-cumulativi-e-nuovi-orari-di-apertura-di-tutti-i-musei-della-galleria-dellaccademia-e-musei-del-bargello,2026-12-05
+2,Piazzale Michelangelo,0,false,https://www.comune.firenze.it/vivere-il-comune/luoghi/piazzale-michelangelo,2026-12-05
+3,Duomo de Milan et terrasses,22,false,https://www.duomomilano.it/en/access-updates-for-the-milan-duomo-monumental-complex/,2026-12-05
+3,Cenacolo Vinciano (Last Supper),15,true,https://www.italia.it/it/lombardia/milano/museo-cenacolo-vinciano,2026-12-02
+3,Castello Sforzesco (musees),10,true,https://www.milanocastello.it/it/visita/orari-biglietti-abbonamenti-e-card,2026-12-05
+3,Pinacoteca di Brera,20,true,https://pinacotecabrera.org/visita/ingressi/,2026-12-05
+3,Museo del Novecento,10,true,https://www.italia.it/it/lombardia/milano/museo-del-novecento,2026-12-05
+3,Gallerie d'Italia,12,true,https://gallerieditalia.com/it/milano/pianifica-la-tua-visita/,2026-12-05
+3,Museo Teatro alla Scala,12,true,https://www.museoscala.org/it/visita/museo-e-teatro/orari-e-biglietti.html,2026-12-05
+3,Pinacoteca Ambrosiana,20,true,https://www.ambrosiana.it/ambrosiana-info/pinacoteca/,2026-12-05
+3,Palazzo Reale,15,true,https://www.palazzorealemilano.it/en/visit/tickets-and-booking,2026-12-05
+3,Museo della Scienza e della Tecnologia,13,true,https://www.yesmilano.it/en/see-and-do/venues/national-museum-science-and-technology-leonardo-da-vinci,2026-12-05
+3,Fondazione Prada,15,true,https://www.fondazioneprada.org/servizio-visitatori-en/?lang=en,2026-12-05
+3,Basilica di Sant'Ambrogio,0,true,https://www.basilicasantambrogio.it/en/pianifica-la-visita-new,2026-12-05
+3,Parco Sempione,0,false,https://www.yesmilano.it/en/see-and-do/itineraries/parks-around-city,2026-12-05
+3,Navigli et Darsena,0,false,https://www.yesmilano.it/en/see-and-do/venues/darsena,2026-12-05
+3,Galleria Vittorio Emanuele II,0,false,https://visitmilano.org/galleria-vittorio-emanuele-giugno26/,2026-12-05
 1,"Colosseo, Foro Romano e Palatino",18,false,https://colosseo.it/biglietti/colosseo-foro-romano-palatino/,2026-12-02
 1,Musei Vaticani,20,true,https://www.museivaticani.va/content/museivaticani/it/organizza-visita/tariffe-e-biglietti.html,2026-12-02
-1,Basilica di San Pietro,,true,,
-1,Cupola di San Pietro,,false,,
-1,Pantheon,,true,,
-1,Galleria Borghese,,true,,
-1,Castel Sant'Angelo,,true,,
-1,Musei Capitolini,,true,,
-1,Terme di Caracalla,,false,,
-1,Domus Aurea,,true,,
-1,Catacombe di San Callisto,,true,,
-1,Museo Nazionale Romano - Palazzo Massimo,,true,,
-1,Galleria Doria Pamphilj,,true,,
-1,Piazza Navona,,false,,
+1,Basilica di San Pietro,0,true,https://www.basilicasanpietro.va/it/help/la-basilica,2026-12-05
+1,Cupola di San Pietro,17,false,https://booking.basilicasanpietro.va/it/idea/52251275/-cupola-con-scale-include-basilica-,2026-12-05
+1,Pantheon,7,true,https://cultura.gov.it/luogo/pantheon,2026-12-05
+1,Galleria Borghese,18,true,https://galleriaborghese.cultura.gov.it/visita/info-biglietti/,2026-12-05
+1,Castel Sant'Angelo,18,true,https://direzionemuseiroma.cultura.gov.it/modifica-importo-del-titolo-di-accesso-a-castel-santangelo-dal-1-luglio-2026/,2026-12-05
+1,Musei Capitolini,15,true,https://www.museicapitolini.org/informazioni_pratiche/biglietti_e_audioguide,2026-12-05
+1,Terme di Caracalla,8,false,https://cultura.gov.it/index.php/luogo/terme-di-caracalla,2026-12-05
+1,Domus Aurea,18,true,https://colosseo.it/biglietti/domus-aurea/,2026-12-05
+1,Catacombe di San Callisto,10,true,https://www.catacombesancallisto.it/it/biglietti-pop.php,2026-12-05
+1,Museo Nazionale Romano - Palazzo Massimo,15,true,https://museonazionaleromano.it/orari-e-biglietti/,2026-12-05
+1,Galleria Doria Pamphilj,16,true,https://ticketroma.doriapamphilj.it/biglietteria/biglietto-galleria/,2026-12-05
+1,Piazza Navona,0,false,https://www.italia.it/en/lazio/rome/piazza-navona,2026-12-05
 1,Basilica di Santa Maria in Trastevere,,true,,
+3,Galleria d'Arte Moderna,8,true,https://www.comune.milano.it/w/cultura.-approvato-dalla-giunta-il-piano-di-revisione-delle-tariffe-d-ingresso-ai-musei-civici,2026-12-05
+3,Acquario Civico,8,true,https://www.comune.milano.it/w/cultura.-approvato-dalla-giunta-il-piano-di-revisione-delle-tariffe-d-ingresso-ai-musei-civici,2026-12-05
+3,Museo Archeologico,5,true,https://www.comune.milano.it/w/cultura.-approvato-dalla-giunta-il-piano-di-revisione-delle-tariffe-d-ingresso-ai-musei-civici,2026-12-05
+3,Museo di Storia Naturale,10,true,https://www.comune.milano.it/w/cultura.-approvato-dalla-giunta-il-piano-di-revisione-delle-tariffe-d-ingresso-ai-musei-civici,2026-12-05
+3,MUDEC - collezione permanente,5,true,https://www.comune.milano.it/w/cultura.-approvato-dalla-giunta-il-piano-di-revisione-delle-tariffe-d-ingresso-ai-musei-civici,2026-12-05
+3,Museo del Risorgimento,5,true,https://www.comune.milano.it/w/cultura.-approvato-dalla-giunta-il-piano-di-revisione-delle-tariffe-d-ingresso-ai-musei-civici,2026-12-05
+3,Palazzo Morando,5,true,https://www.comune.milano.it/w/cultura.-approvato-dalla-giunta-il-piano-di-revisione-delle-tariffe-d-ingresso-ai-musei-civici,2026-12-05
+3,Museo Poldi Pezzoli,15,true,https://museopoldipezzoli.it/en/visit/info/,2026-12-05
+3,Museo Bagatti Valsecchi,14,true,https://museobagattivalsecchi.org/en/visit,2026-12-05
+3,Villa Necchi Campiglio,15,true,https://fondoambiente.it/luoghi/villa-necchi-campiglio/visita,2026-12-05
+3,Memoriale della Shoah,10,true,https://memorialeshoah.it/visits/?lang=en,2026-12-05
+3,Cimitero Monumentale,0,false,https://monumentale.comune.milano.it/contatti/luogo-e-orari-di-apertura,2026-12-05
+3,Orto Botanico di Brera,0,false,https://ortibotanici.unimi.it/home/orto-botanico-di-brera/visita-lorto-brera/,2026-12-05
+3,ADI Design Museum,15,true,https://www.adidesignmuseum.org/biglietteria/,2026-12-05
+3,Museo del Design Italiano,14,true,https://triennale.org/eventi/museo-design-italiano-2025,2026-12-05
+2,Museo Novecento,13,true,https://www.comune.firenze.it/istruzione/novita/area-stampa/comunicati-stampa/adeguamento-delle-tariffe-dei-musei-civici-fiorentini-dal-1deg,2026-12-05
+2,Museo Stefano Bardini,10,true,https://www.comune.firenze.it/istruzione/novita/area-stampa/comunicati-stampa/adeguamento-delle-tariffe-dei-musei-civici-fiorentini-dal-1deg,2026-12-05
+2,Cappella Brancacci,15,true,https://www.comune.firenze.it/istruzione/novita/area-stampa/comunicati-stampa/adeguamento-delle-tariffe-dei-musei-civici-fiorentini-dal-1deg,2026-12-05
+2,Torre di Arnolfo,20,false,https://bigliettimusei.comune.fi.it/31_torre-di-arnolfo/,2026-12-05
+2,Museo degli Innocenti,9,true,https://www.museodeglinnocenti.it/en/visita/orari-e-biglietti/,2026-12-05
+2,Casa Buonarroti,8,true,https://www.casabuonarroti.it/info-per-visita/orari-e-biglietti/,2026-12-05
+2,Museo La Specola,10,true,https://www.sma.unifi.it/p245.html,2026-12-05
+2,Orto Botanico,8,false,https://www.sma.unifi.it/vp-244-orto-botanico.html,2026-12-05
+2,Museo di Antropologia,8,true,https://www.sma.unifi.it/vp-237-antropologia.html,2026-12-05
+2,Museo Stibbert,12,true,https://www.museostibbert.it/frontend/index.php?isOrari=1&sez=page,2026-12-05
+2,Museo Ferragamo,10,true,https://firenzecard.it/it/node/8055,2026-12-05
+2,HZERO - Museo del Treno,14,true,https://hzero.com/faq/,2026-12-05
+2,Palazzo Medici Riccardi,10,true,https://www.palazzomediciriccardi.it/orari-e-biglietti/,2026-12-05
+2,Museo di Geologia e Paleontologia,8,true,https://www.sma.unifi.it/vp-242-paleontologia.html,2026-12-05
+2,Museo Fiorentino di Preistoria,4.5,true,https://www.museofiorentinopreistoria.it/en/tickets,2026-12-05
+"1","Centrale Montemartini","11","true","https://www.museiincomuneroma.it/informazioni_pratiche/biglietti_e_audioguide","2026-12-05"
+"1","Mercati di Traiano","15","false","https://www.museiincomuneroma.it/informazioni_pratiche/biglietti_e_audioguide","2026-12-05"
+"1","Museo dell'Ara Pacis","14","true","https://www.museiincomuneroma.it/informazioni_pratiche/biglietti_e_audioguide","2026-12-05"
+"1","Museo Giovanni Barracco","7.5","true","https://www.museiincomuneroma.it/it/node/1017771","2026-12-05"
+"1","Museo Carlo Bilotti","7.5","true","https://www.museiincomuneroma.it/it/node/1017771","2026-12-05"
+"1","Museo Pietro Canonica","7.5","true","https://www.museiincomuneroma.it/it/node/1017771","2026-12-05"
+"1","Museo Napoleonico","7.5","true","https://www.museiincomuneroma.it/it/node/1017771","2026-12-05"
+"1","Villa di Massenzio","7.5","false","https://www.museiincomuneroma.it/it/node/1017771","2026-12-05"
+"1","Museo di Roma in Trastevere","13","true","https://www.museiincomuneroma.it/informazioni_pratiche/biglietti_e_audioguide","2026-12-05"
+"1","Galleria d'Arte Moderna","14.5","true","https://www.museiincomuneroma.it/informazioni_pratiche/biglietti_e_audioguide","2026-12-05"
+"1","Museo Civico di Zoologia","10.5","true","https://www.museiincomuneroma.it/informazioni_pratiche/biglietti_e_audioguide","2026-12-05"
+"1","Villa Torlonia - Casino Nobile","13.5","true","https://www.museiincomuneroma.it/informazioni_pratiche/biglietti_e_audioguide","2026-12-05"
+"1","Museo della Repubblica Romana","0","true","https://www.museiincomuneroma.it/it/node/1017771","2026-12-05"
+"1","Museo di Casal de' Pazzi","0","true","https://www.museiincomuneroma.it/it/node/1017771","2026-12-05"
+"1","Museo delle Mura","0","true","https://www.museiincomuneroma.it/it/node/1017771","2026-12-05"
+"1","Casa Museo Alberto Moravia","0","true","https://www.museiincomuneroma.it/it/node/1017771","2026-12-05"
