@@ -18,3 +18,7 @@ data/backups/
 # One-time development patches
 scripts/patch_docs.py
 scripts/patch_sm13.py
+
+# M4 - Generated models and experiment results
+ml/artifacts/
+ml/results/

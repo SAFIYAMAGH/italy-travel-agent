@@ -1,0 +1,23 @@
+﻿{
+    "project": "Italy Travel Agent - M4",
+    "data_source": "AirROI",
+    "cities": ["rome", "florence", "milan"],
+    "target": "native_rate_avg",
+    "frequency": "monthly",
+    "lookback": 3,
+    "forecast_horizon": 1,
+    "random_seed": 42,
+    "data_start": "2025-11-01",
+    "data_end": "2026-10-01",
+    "train_end": "2026-06-01",
+    "validation_end": "2026-08-01",
+    "test_end": "2026-10-01",
+    "models": [
+        "baseline_mean",
+        "xgboost",
+        "lstm",
+        "transformer"
+    ],
+    "metrics": ["MAE", "RMSE", "MAPE"],
+    "license_status": "pending_confirmation"
+}

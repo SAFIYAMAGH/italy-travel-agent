@@ -237,3 +237,62 @@ reste a observer.
 
 Le pipeline est actuellement valide en environnement
 de test et non en production.
+
+## M4 - Accommodation Price Forecasting
+
+### Current status
+
+Synthetic technical prototype validated.
+Real-data scientific evaluation pending.
+
+### Implemented models
+
+- Baseline Mean
+- XGBoost
+- LSTM
+- Transformer
+
+### Technical achievements
+
+- Monthly temporal sequence generation.
+- Chronological train, validation and test split.
+- Training-only normalization.
+- Comparative evaluation using MAE, RMSE and MAPE.
+- Model serialization and verified reloading.
+- Prediction without retraining.
+- CSV exports for Power BI.
+- Dynamic experiment identifiers.
+
+### Validation results
+
+| Component | Result |
+|---|---|
+| Unit and integration tests | 65/65 passed |
+| Prediction quality checks | 20/20 passed |
+| Saved and verified models | 4/4 |
+| Exported synthetic predictions | 300 |
+
+### Installation
+
+```powershell
+python -m pip install -r requirements-ml.txt
+python -m pip install -r requirements-ml-cpu.txt
+```
+
+### Run the synthetic experiment
+
+```powershell
+python -m pytest ml/tests/ -v
+python -m ml.train_pipeline
+python -m ml.save_artifacts
+```
+
+### Documentation
+
+See [M4 Technical Documentation](docs/ml_pipeline.md).
+
+### Important limitations
+
+AirROI academic usage authorization is pending.
+All trained models and evaluation results are synthetic.
+The forecasting module is not production-ready.
