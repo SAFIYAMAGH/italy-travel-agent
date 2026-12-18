@@ -2,21 +2,21 @@
   {
     "city": "rome",
     "url": "https://romamobilita.it/sites/default/files/rome_static_gtfs.zip",
-    "downloaded": "2026-12-01",
-    "date_confidence": "legacy_reported",
-    "checked_at": "2026-12-06T18:54:24.936610+00:00",
-    "status": "reused",
+    "downloaded": "2026-12-18",
+    "date_confidence": "recorded",
+    "checked_at": "2026-12-18T15:03:11.824119+00:00",
+    "status": "downloaded",
     "file": "data\\raw\\gtfs\\rome\\gtfs.zip",
-    "size_bytes": 49637518,
-    "sha256": "25faffd3de6bf41fced7f1db33f3a4654b50e4bc2ca1b2eaa919b15214fdd0e0"
+    "size_bytes": 68948541,
+    "sha256": "1aa1662a4371ac1c3b2a33792b772bedfc4486f118ed01c8c109cbced7217e5f"
   },
   {
     "city": "milan",
     "url": "https://files.mobilitydatabase.org/mdb-2666/mdb-2666-202610300145/mdb-2666-202610300145.zip",
-    "downloaded": "2026-12-01",
-    "date_confidence": "legacy_reported",
-    "checked_at": "2026-12-06T18:54:24.991531+00:00",
-    "status": "reused",
+    "downloaded": "2026-12-18",
+    "date_confidence": "recorded",
+    "checked_at": "2026-12-18T15:03:20.850522+00:00",
+    "status": "downloaded",
     "file": "data\\raw\\gtfs\\milan\\gtfs.zip",
     "size_bytes": 25482440,
     "sha256": "c35982cc7a71a5f97fb87c818eaf42df4c41031a1947122dbfba2529b537ddaf"
@@ -24,10 +24,10 @@
   {
     "city": "florence",
     "url": "https://files.mobilitydatabase.org/tld-6959/tld-6959-202604010041/tld-6959-202604010041.zip",
-    "downloaded": "2026-12-01",
-    "date_confidence": "legacy_reported",
-    "checked_at": "2026-12-06T18:54:25.020761+00:00",
-    "status": "reused",
+    "downloaded": "2026-12-18",
+    "date_confidence": "recorded",
+    "checked_at": "2026-12-18T15:03:27.584127+00:00",
+    "status": "downloaded",
     "file": "data\\raw\\gtfs\\florence\\gtfs.zip",
     "size_bytes": 12954537,
     "sha256": "40e43675a63331c55af456d241e7d94a1d2574b430e8e3700d069403f9e92a77"

@@ -1,0 +1,41 @@
+[
+    {
+        "city": "rome",
+        "region": "lazio",
+        "source": "OpenStreetMap France",
+        "url": "https://download.openstreetmap.fr/extracts/europe/italy/lazio.osm.pbf",
+        "file": "data/raw/osm_pbf/lazio.osm.pbf",
+        "downloaded_on": "2026-12-18",
+        "size_bytes": 129066338,
+        "sha256": "4fcd779e39509d3c916634ed2d45ec6d5ffcadf56c3d8e4f226faf8a186b43a4",
+        "md5": "5cbc04e6be1b29b78ac7d7d8b6fc0f02",
+        "license": "ODbL",
+        "is_simulated": false
+    },
+    {
+        "city": "florence",
+        "region": "toscana",
+        "source": "OpenStreetMap France",
+        "url": "https://download.openstreetmap.fr/extracts/europe/italy/toscana.osm.pbf",
+        "file": "data/raw/osm_pbf/toscana.osm.pbf",
+        "downloaded_on": "2026-12-18",
+        "size_bytes": 214992530,
+        "sha256": "944836f73191aa65ae1399d755d0b2888aef1288a513f5c1d2c1833e28d6a153",
+        "md5": "f4a59a1106e89c13b634a95395c40145",
+        "license": "ODbL",
+        "is_simulated": false
+    },
+    {
+        "city": "milan",
+        "region": "lombardia",
+        "source": "OpenStreetMap France",
+        "url": "https://download.openstreetmap.fr/extracts/europe/italy/lombardia.osm.pbf",
+        "file": "data/raw/osm_pbf/lombardia.osm.pbf",
+        "downloaded_on": "2026-12-18",
+        "size_bytes": 358843954,
+        "sha256": "c4d3408a69cde12779a7ee8e3c11a495a0120cb91e87d6a4162891c66b65a69c",
+        "md5": "720f24c2dcdf661d557cfe9cf7e34ce2",
+        "license": "ODbL",
+        "is_simulated": false
+    }
+]

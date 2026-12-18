@@ -1,4 +1,4 @@
-﻿"""Orchestration ETL avec Prefect."""
+"""Orchestration ETL avec Prefect."""
 
 import os
 import re
@@ -82,13 +82,18 @@ def etl_pipeline(workspace: str):
     
     
    
+    use_pbf = (root / "data/raw/osm_pbf").is_dir()
+
+    print("Mode POI :", "PBF local" if use_pbf else "Overpass")
+
     scripts = [
         "download_airbnb.py",
         "download_gtfs.py",
         "check_raw_files.py",
+        *(["check_pbf_files.py"] if use_pbf else []),
         "load_airbnb.py",
         "load_date.py",
-        "load_poi.py",
+        "load_poi_pbf.py" if use_pbf else "load_poi.py",
         "load_transit.py",
         "load_flights.py",
         "load_activity_prices.py",
