@@ -240,59 +240,31 @@ de test et non en production.
 
 ## M4 - Accommodation Price Forecasting
 
-### Current status
+Status: validated on real AirROI public samples.
 
-Synthetic technical prototype validated.
-Real-data scientific evaluation pending.
-
-### Implemented models
-
-- Baseline Mean
-- XGBoost
-- LSTM
-- Transformer
-
-### Technical achievements
-
-- Monthly temporal sequence generation.
-- Chronological train, validation and test split.
-- Training-only normalization.
-- Comparative evaluation using MAE, RMSE and MAPE.
-- Model serialization and verified reloading.
-- Prediction without retraining.
-- CSV exports for Power BI.
-- Dynamic experiment identifiers.
-
-### Validation results
-
-| Component | Result |
-|---|---|
-| Unit and integration tests | 65/65 passed |
-| Prediction quality checks | 20/20 passed |
-| Saved and verified models | 4/4 |
-| Exported synthetic predictions | 300 |
-
-### Installation
-
-```powershell
-python -m pip install -r requirements-ml.txt
-python -m pip install -r requirements-ml-cpu.txt
-```
-
-### Run the synthetic experiment
-
-```powershell
-python -m pytest ml/tests/ -v
-python -m ml.train_pipeline
-python -m ml.save_artifacts
-```
+- Academic non-commercial authorization confirmed.
+- 3,525 observations across Rome, Florence and Milan.
+- 299 city-listing pairs and 2,628 temporal sequences.
+- Five models compared: Mean, Persistence, XGBoost, LSTM and Transformer.
+- Best model: Baseline Persistence.
+- Final test MAE: 16.9863 EUR.
+- Final test RMSE: 35.9828 EUR.
+- Final test MAPE: 8.0693%.
+- 78/78 quality checks passed.
+- 141/141 automated tests passed.
+- Five analytical tables integrated into DuckDB.
 
 ### Documentation
 
-See [M4 Technical Documentation](docs/ml_pipeline.md).
+- [Synthetic pipeline](docs/ml_pipeline.md)
+- [AirROI experiment](docs/ml_airroi_experiment.md)
+- [Warehouse integration](docs/airroi_warehouse_integration.md)
 
-### Important limitations
+### Limitations
 
-AirROI academic usage authorization is pending.
-All trained models and evaluation results are synthetic.
-The forecasting module is not production-ready.
+Source: https://www.airroi.com/data-portal
+
+Academic non-commercial use only.
+No redistribution of individual listing data.
+Only twelve months of historical data.
+Experimental forecasting module, not production-ready.
