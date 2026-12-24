@@ -1,0 +1,51 @@
+{
+  "run_id": "20261224_100024_883095",
+  "source": "AirROI",
+  "source_url": "https://www.airroi.com/data-portal",
+  "usage": "non-commercial academic research",
+  "observations": 3525,
+  "listings": 299,
+  "sequences": 2628,
+  "splits": {
+    "train": {
+      "sequences": 1462,
+      "date_min": "2026-02-01",
+      "date_max": "2026-06-01",
+      "by_city": {
+        "milan": 495,
+        "florence": 490,
+        "rome": 477
+      }
+    },
+    "validation": {
+      "sequences": 580,
+      "date_min": "2026-07-01",
+      "date_max": "2026-08-01",
+      "by_city": {
+        "milan": 198,
+        "florence": 196,
+        "rome": 186
+      }
+    },
+    "test": {
+      "sequences": 586,
+      "date_min": "2026-09-01",
+      "date_max": "2026-10-01",
+      "by_city": {
+        "milan": 199,
+        "florence": 197,
+        "rome": 190
+      }
+    }
+  },
+  "best_model": "baseline_persistence",
+  "selection_metric": "MAE",
+  "test_metrics": {
+    "MAE": 16.986348122866893,
+    "RMSE": 35.982788832303854,
+    "MAPE": 8.069263174168949
+  },
+  "quality_checks": 30,
+  "quality_total": 30,
+  "production_ready": false
+}

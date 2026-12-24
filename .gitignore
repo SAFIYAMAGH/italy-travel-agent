@@ -22,3 +22,6 @@ scripts/patch_sm13.py
 # M4 - Generated models and experiment results
 ml/artifacts/
 ml/results/
+
+# Derived AirROI data - restricted academic use
+data/processed/airroi/

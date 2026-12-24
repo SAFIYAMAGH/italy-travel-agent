@@ -1,7 +1,11 @@
-﻿{
+{
     "project": "Italy Travel Agent - M4",
     "data_source": "AirROI",
-    "cities": ["rome", "florence", "milan"],
+    "cities": [
+        "rome",
+        "florence",
+        "milan"
+    ],
     "target": "native_rate_avg",
     "frequency": "monthly",
     "lookback": 3,
@@ -18,6 +22,10 @@
         "lstm",
         "transformer"
     ],
-    "metrics": ["MAE", "RMSE", "MAPE"],
-    "license_status": "pending_confirmation"
+    "metrics": [
+        "MAE",
+        "RMSE",
+        "MAPE"
+    ],
+    "license_status": "confirmed_public_samples_academic_only"
 }
